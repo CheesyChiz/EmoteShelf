@@ -12,6 +12,10 @@ internal static partial class Localization
         }
     }
     private const string Additional = """
+Some options are hidden because they do not replace animations for the current character model. Show all variants to inspect them.|現在のモデルのアニメーションを置換しない設定は非表示です。全バリエーション表示で確認できます。|Einige Optionen ersetzen keine Animationen des aktuellen Charaktermodells und sind ausgeblendet. Alle Varianten zum Prüfen anzeigen.|Certaines options ne remplacent pas les animations du modèle actuel et sont masquées. Affichez toutes les variantes pour les consulter.
+Remove from library|ライブラリから除外|Aus Bibliothek entfernen|Retirer de la bibliothèque
+Entry removed from library.|ライブラリから除外しました。|Eintrag aus Bibliothek entfernt.|Entrée retirée de la bibliothèque.
+Removes the Emote Shelf entry. Keeps mod files. Restore it in Hidden mods settings.|Emote Shelfの項目を除外します。ファイルは保持されます。非表示MODの設定で復元できます。|Entfernt den Emote-Shelf-Eintrag. Moddateien bleiben erhalten. Unter versteckten Mods wiederherstellen.|Retire l’entrée Emote Shelf. Conserve les fichiers du mod. Restauration dans les mods masqués.
 Stopping the previous emote after acceptance…|承認後、前のエモートを停止しています…|Vorheriges Emote wird nach Annahme beendet…|Arrêt de l'emote précédente après acceptation…
 Failures also report character mode, emote ID/activity, sound timeout type, dance mode and relative height difference.|エラー時にはキャラクターモード、エモートIDと再生状態、音声タイムアウトの種類、ダンスモード、相対的な高低差も送信されます。|Bei Fehlern werden auch Charaktermodus, Emote-ID/Aktivität, Audio-Timeouttyp, Tanzmodus und relativer Höhenunterschied gemeldet.|Les erreurs signalent aussi le mode du personnage, l'ID et l'activité de l'emote, le type de délai audio, le mode de danse et l'écart de hauteur relatif.
 Shared dance — no movement|移動なしの同時ダンス|Gemeinsamer Tanz — ohne Bewegung|Danse partagée — sans déplacement

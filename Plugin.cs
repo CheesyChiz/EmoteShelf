@@ -193,6 +193,7 @@ public sealed partial class Plugin : IDalamudPlugin
 
     private void FinishLibraryScan()
     {
+            RefreshLibraryAvailability(force: true);
             var changedBookmarks = false;
             foreach (var bookmark in config.Bookmarks)
             {
@@ -383,6 +384,7 @@ public sealed partial class Plugin : IDalamudPlugin
     private void Update(IFramework _)
     {
         if (!DiagnosticsAcknowledged) return;
+        RefreshLibraryAvailability();
         if (libraryScan is { IsCompleted: true } completedScan)
         {
             libraryScan = null;
@@ -1079,6 +1081,9 @@ public sealed partial class Plugin : IDalamudPlugin
                     { rightClickMod = ""; config.HiddenMods.Add(selectedModDirectory); Save(); }
                     ImGui.EndPopup();
                 }
+                if (ImGui.SmallButton(T("Убрать из библиотеки", "Remove from library")))
+                    RemoveLibraryEntry(selectedModDirectory);
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(T("Убирает запись из Emote Shelf. Файлы мода сохраняются. Вернуть можно в настройках скрытых модов.", "Removes the Emote Shelf entry. Keeps mod files. Restore it in Hidden mods settings."));
                 ImGui.Separator();
                 DrawModInspection(selected[0]);
                 var visibleCards = selected.Where(MatchesLibraryFilter).OrderByDescending(m => m.ConversionTarget).ToArray();
@@ -1195,6 +1200,8 @@ public sealed partial class Plugin : IDalamudPlugin
         if (mod.Variants.Length > 0)
         {
             ImGui.Checkbox(T("Показать все варианты", "Show all variants"), ref showAllVariants);
+            if (!showAllVariants && visibleVariants.Length < mod.Variants.Length)
+                ImGui.TextWrapped(T("Часть вариантов скрыта: они не заменяют анимации текущей модели персонажа. «Показать все варианты» покажет их для просмотра.", "Some options are hidden because they do not replace animations for the current character model. Show all variants to inspect them."));
             if (!draftOptions.TryGetValue(mod.Directory, out var draft))
             {
                 try { draft = CreateBookmark(mod, null).SavedOptions ?? []; draftOptions[mod.Directory] = draft; }
